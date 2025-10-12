@@ -44,14 +44,31 @@ if (options.mpg) {
 }
 
 // --- Формування виводу ---
-const outputLines = carsData.map(car => {
-  let line = car.model || "";          // поле моделі завжди виводимо
+
+function myMap(arr, callback)
+{
+  let retArr = []
+
+  for (let i = 0; i < arr.length; i++) 
+    retArr.push(callback(arr[i]));
+
+  return retArr;
+}
+
+
+// || operator here is used to prevent 
+// undefined value appearing in the line varible
+// Also, I found that the nullish coalescing operator is preffered. 
+
+const outputLines = myMap(carsData, car => {
+  let line = car.model ?? "";          // поле моделі завжди виводимо
   if (options.cylinders) {
-    line += ` ${car.cyl || ""}`;       // додаємо cyl якщо вказано -c
+    line += ` ${car.cyl ?? ""}`;       // додаємо cyl якщо вказано -c
   }
-  line += ` ${car.mpg || ""}`;         // mpg завжди додаємо
+  line += ` ${car.mpg ?? ""}`;         // mpg завжди додаємо
   return line.trim();
 }).join("\n");
+
 
 // --- Вивід ---
 if (options.display) {
